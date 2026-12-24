@@ -1,0 +1,20 @@
+{
+  "name": "mine-hook-game",
+  "type": "2d",
+  "version": "1.0.0",
+  "uuid": "6f3c1a52-9d4e-4c0b-9f6a-2e1b7c8d9a01",
+  "creator": {
+    "version": "3.8.0"
+  },
+  "scripts": {
+    "build:preview": "node tools/build-preview.mjs",
+    "test": "tsx --test tests/core.test.ts",
+    "typecheck": "tsc -p tsconfig.check.json --noEmit"
+  },
+  "devDependencies": {
+    "@cocos/creator-types": "^3.8.8",
+    "esbuild": "^0.25.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}

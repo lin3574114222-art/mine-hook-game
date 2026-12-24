@@ -1,0 +1,18 @@
+#///////////////////////////
+# Cocos Creator 3.8 Project
+#///////////////////////////
+library/
+temp/
+local/
+build/
+profiles/
+native/
+*.log
+
+#//////////////////////////
+# Node / tooling
+#//////////////////////////
+node_modules/
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0a12" />
+    <title>矿洞淘金 · 可玩预览</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: radial-gradient(1200px 800px at 50% 30%, #1d1829 0%, #0a0810 70%);
+        -webkit-tap-highlight-color: transparent;
+      }
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #game {
+        display: block;
+        width: min(100vw, calc(100vh * 750 / 1334));
+        width: min(100vw, calc(100dvh * 750 / 1334));
+        aspect-ratio: 750 / 1334;
+        height: auto;
+        border-radius: 28px;
+        box-shadow:
+          0 30px 90px rgba(0, 0, 0, 0.65),
+          0 0 0 1px rgba(255, 255, 255, 0.06);
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        cursor: pointer;
+        background: #0d0c14;
+      }
+      @media (max-width: 560px), (max-height: 700px) {
+        #game {
+          border-radius: 0;
+          box-shadow: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="game" aria-label="矿洞淘金小游戏预览"></canvas>
+    <script>/*__APP_BUNDLE__*/</script>
+  </body>
+</html>
