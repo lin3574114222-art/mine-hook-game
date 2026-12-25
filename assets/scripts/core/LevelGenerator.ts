@@ -22,15 +22,15 @@ const DEPTH_BIAS: Record<MineralType, number> = {
 
 const SPAWN_ORDER: MineralType[] = ['rock', 'stone', 'goldSmall', 'goldLarge', 'diamond', 'bag'];
 
-/** 每关各矿种数量：随关卡温和增长，总量封顶避免画面拥挤 */
+/** 每关各矿种数量：矿脉更密集，随关卡温和增长并封顶避免画面拥挤 */
 export function mineralCounts(level: number): Record<MineralType, number> {
   const lv = Math.max(1, Math.floor(level));
   return {
-    stone: 4 + (lv >= 3 ? 1 : 0),
-    goldSmall: Math.min(5 + Math.floor((lv - 1) / 2), 8),
-    goldLarge: Math.min(1 + Math.floor((lv - 1) / 3), 4),
-    diamond: Math.min(Math.floor(lv / 2), 4),
-    rock: 2,
+    stone: 7 + Math.min(3, Math.floor((lv - 1) / 5)),
+    goldSmall: 8 + Math.min(5, Math.floor((lv - 1) / 2)),
+    goldLarge: 2 + Math.min(3, Math.floor((lv - 1) / 3)),
+    diamond: 1 + Math.min(3, Math.floor(lv / 2)),
+    rock: 3,
     bag: 1 + (lv >= 5 ? 1 : 0),
   };
 }

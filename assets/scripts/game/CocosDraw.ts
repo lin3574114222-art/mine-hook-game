@@ -3,7 +3,7 @@
  * 造型与 Web 预览保持一致，均取自 core/Shapes 与 core/config。
  */
 import { Color, Graphics } from 'cc';
-import { MINERAL_DEFS } from '../core/config';
+import { MINERAL_DEFS, RULES } from '../core/config';
 import { shapeForType, transformPoint, starPoints, type Point } from '../core/Shapes';
 import { createRng } from '../core/rng';
 import { getButtons, getMenuLayout, getPopupLayout } from '../core/UiLayout';
@@ -436,26 +436,27 @@ export function drawHook(g: Graphics, core: GameCore, time: number): void {
     drawMineral(g, hook.attached, time, tip.x, tip.y);
   }
 
-  // 绳子
+  // 绳子（随钩爪放大略加粗）
+  const hk = RULES.hookVisualScale;
   const dark = hex('#2a1c16');
   g.strokeColor = dark;
-  g.lineWidth = 6.5 * s;
+  g.lineWidth = 8 * s;
   g.moveTo(px, py);
   g.lineTo(tip.x, tip.y);
   g.stroke();
   g.strokeColor = hex('#e8d2a8');
-  g.lineWidth = 3.4 * s;
+  g.lineWidth = 4.4 * s;
   g.moveTo(px, py);
   g.lineTo(tip.x, tip.y);
   g.stroke();
 
-  // 抓钩局部坐标（u 向右，d 向下，随角度旋转）
+  // 抓钩局部坐标（u 向右，d 向下，随角度旋转，按 hookVisualScale 整体放大）
   const a = hook.angle;
   const cos = Math.cos(a);
   const sin = Math.sin(a);
   const P = (u: number, d: number): [number, number] => [
-    tip.x + u * cos + d * sin,
-    tip.y + u * sin - d * cos,
+    tip.x + (u * cos + d * sin) * hk * s,
+    tip.y + (u * sin - d * cos) * hk * s,
   ];
 
   // 两片爪
@@ -474,14 +475,14 @@ export function drawHook(g: Graphics, core: GameCore, time: number): void {
     P(15, 23),
   ];
   for (const prong of [prongL, prongR]) {
-    strokePath(g, prong, hex('#262a31'), 6.6 * s);
-    strokePath(g, prong, hex('#cfd6e0'), 3.2 * s);
+    strokePath(g, prong, hex('#262a31'), 6.6 * hk * s);
+    strokePath(g, prong, hex('#cfd6e0'), 3.2 * hk * s);
   }
   // 中心轴
   const hub = P(0, -5);
-  fillCircle(g, hub[0], hub[1], 8.5 * s, hex('#e2e7ee'));
-  strokeCircle(g, hub[0], hub[1], 8.5 * s, hex('#262a31'), 2.4 * s);
-  fillCircle(g, hub[0], hub[1], 3.4 * s, hex('#8792a3'));
+  fillCircle(g, hub[0], hub[1], 8.5 * hk * s, hex('#e2e7ee'));
+  strokeCircle(g, hub[0], hub[1], 8.5 * hk * s, hex('#262a31'), 2.4 * hk * s);
+  fillCircle(g, hub[0], hub[1], 3.4 * hk * s, hex('#8792a3'));
 }
 
 // ---------------------------------------------------------------- 按钮 / 进度条

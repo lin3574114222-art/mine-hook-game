@@ -95,10 +95,12 @@ export const RULES = {
   retractMin: 158,
   /** 空钩收回速度倍率 */
   emptyRetractFactor: 1.35,
-  /** 钩头判定半径 */
-  hookRadius: 12,
+  /** 钩头判定半径（放大钩爪后同步放宽命中范围） */
+  hookRadius: 20,
+  /** 钩爪视觉放大倍率（Cocos 与 Web 预览共用） */
+  hookVisualScale: 1.5,
   /** 矿石之间最小间隙 */
-  mineralGap: 14,
+  mineralGap: 12,
   /** 三星 / 二星分数线（相对目标分） */
   star2Ratio: 1.25,
   star3Ratio: 1.6,

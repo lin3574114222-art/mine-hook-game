@@ -9,6 +9,7 @@ import {
   GAME_TITLE,
   GAME_SUBTITLE,
   MINERAL_DEFS,
+  RULES,
   SAVE_KEY,
   DESIGN_WIDTH,
   DESIGN_HEIGHT,
@@ -797,21 +798,21 @@ function drawHook(ctx: CanvasRenderingContext2D): void {
   ctx.moveTo(sx(pivot.x), sy(pivot.y));
   ctx.lineTo(sx(tip.x), sy(tip.y));
   ctx.strokeStyle = '#2a1c16';
-  ctx.lineWidth = 6.5 * s;
+  ctx.lineWidth = 8 * s;
   ctx.stroke();
   ctx.beginPath();
   ctx.moveTo(sx(pivot.x), sy(pivot.y));
   ctx.lineTo(sx(tip.x), sy(tip.y));
   ctx.strokeStyle = '#e8d2a8';
-  ctx.lineWidth = 3.4 * s;
+  ctx.lineWidth = 4.4 * s;
   ctx.stroke();
   ctx.restore();
 
-  // 抓钩（局部坐标：原点在钩头，y 向下）
+  // 抓钩（局部坐标：原点在钩头，y 向下；按 hookVisualScale 整体放大）
   ctx.save();
   ctx.translate(sx(tip.x), sy(tip.y));
   ctx.rotate(-hook.angle);
-  ctx.scale(s, s);
+  ctx.scale(RULES.hookVisualScale * s, RULES.hookVisualScale * s);
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
 
