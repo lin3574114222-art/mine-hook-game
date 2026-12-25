@@ -798,13 +798,13 @@ function drawHook(ctx: CanvasRenderingContext2D): void {
   ctx.moveTo(sx(pivot.x), sy(pivot.y));
   ctx.lineTo(sx(tip.x), sy(tip.y));
   ctx.strokeStyle = '#2a1c16';
-  ctx.lineWidth = 8 * s;
+  ctx.lineWidth = 5.3 * RULES.hookVisualScale * s;
   ctx.stroke();
   ctx.beginPath();
   ctx.moveTo(sx(pivot.x), sy(pivot.y));
   ctx.lineTo(sx(tip.x), sy(tip.y));
   ctx.strokeStyle = '#e8d2a8';
-  ctx.lineWidth = 4.4 * s;
+  ctx.lineWidth = 2.9 * RULES.hookVisualScale * s;
   ctx.stroke();
   ctx.restore();
 

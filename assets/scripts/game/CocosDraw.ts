@@ -440,12 +440,12 @@ export function drawHook(g: Graphics, core: GameCore, time: number): void {
   const hk = RULES.hookVisualScale;
   const dark = hex('#2a1c16');
   g.strokeColor = dark;
-  g.lineWidth = 8 * s;
+  g.lineWidth = 5.3 * hk * s;
   g.moveTo(px, py);
   g.lineTo(tip.x, tip.y);
   g.stroke();
   g.strokeColor = hex('#e8d2a8');
-  g.lineWidth = 4.4 * s;
+  g.lineWidth = 2.9 * hk * s;
   g.moveTo(px, py);
   g.lineTo(tip.x, tip.y);
   g.stroke();
